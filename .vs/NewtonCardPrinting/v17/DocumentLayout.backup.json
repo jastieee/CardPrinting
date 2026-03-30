@@ -1,0 +1,279 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\services\\configservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:services\\configservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\services\\printservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:services\\printservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\newtoncardprinting.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:newtoncardprinting.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\adminform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:adminform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\adminform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:adminform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\authdialog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:authdialog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\services\\excelservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:services\\excelservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\models\\printerconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:models\\printerconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\helpers\\cardpreviewrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:helpers\\cardpreviewrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\models\\textfieldconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:models\\textfieldconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\models\\layoutconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:models\\layoutconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|c:\\users\\progr\\documents\\c#\\cardstudiolockout\\newtoncardprinting\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58231595-573C-4702-8807-1270B27889F2}|NewtonCardPrinting.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e506b91c-c606-466a-90a9-123d1d1e12b3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminForm.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\AdminForm.cs",
+              "RelativeDocumentMoniker": "AdminForm.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\AdminForm.cs",
+              "RelativeToolTip": "AdminForm.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAAwBAAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:24:54.577Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\MainForm.cs",
+              "RelativeToolTip": "MainForm.cs",
+              "ViewState": "AgIAAGsBAAAAAAAAAAAIwCcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:24:01.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PrintService.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\PrintService.cs",
+              "RelativeDocumentMoniker": "Services\\PrintService.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\PrintService.cs",
+              "RelativeToolTip": "Services\\PrintService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:17:38.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ExcelService.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\ExcelService.cs",
+              "RelativeDocumentMoniker": "Services\\ExcelService.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\ExcelService.cs",
+              "RelativeToolTip": "Services\\ExcelService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:17:30.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NewtonCardPrinting.csproj",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\NewtonCardPrinting.csproj",
+              "RelativeDocumentMoniker": "NewtonCardPrinting.csproj",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\NewtonCardPrinting.csproj",
+              "RelativeToolTip": "NewtonCardPrinting.csproj",
+              "ViewState": "AgIAABgAAAAAAAAAAAAmwDEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-27T14:15:20.378Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConfigService.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\ConfigService.cs",
+              "RelativeDocumentMoniker": "Services\\ConfigService.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\ConfigService.cs",
+              "RelativeToolTip": "Services\\ConfigService.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:17:46.135Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Services\\AuthService.cs",
+              "RelativeToolTip": "Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:17:18.832Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthDialog.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\AuthDialog.cs",
+              "RelativeDocumentMoniker": "AuthDialog.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\AuthDialog.cs",
+              "RelativeToolTip": "AuthDialog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:26:08.503Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "PrinterConfig.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Models\\PrinterConfig.cs",
+              "RelativeDocumentMoniker": "Models\\PrinterConfig.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Models\\PrinterConfig.cs",
+              "RelativeToolTip": "Models\\PrinterConfig.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:16:33.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CardPreviewRenderer.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Helpers\\CardPreviewRenderer.cs",
+              "RelativeDocumentMoniker": "Helpers\\CardPreviewRenderer.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Helpers\\CardPreviewRenderer.cs",
+              "RelativeToolTip": "Helpers\\CardPreviewRenderer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:22:53.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "TextFieldConfig.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Models\\TextFieldConfig.cs",
+              "RelativeDocumentMoniker": "Models\\TextFieldConfig.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Models\\TextFieldConfig.cs",
+              "RelativeToolTip": "Models\\TextFieldConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:16:07.306Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LayoutConfig.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Models\\LayoutConfig.cs",
+              "RelativeDocumentMoniker": "Models\\LayoutConfig.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Models\\LayoutConfig.cs",
+              "RelativeToolTip": "Models\\LayoutConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:15:37.077Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:14:50.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AdminForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\AdminForm.cs",
+              "RelativeDocumentMoniker": "AdminForm.cs",
+              "ToolTip": "C:\\Users\\progr\\Documents\\C#\\CardStudioLockOut\\NewtonCardPrinting\\AdminForm.cs [Design]",
+              "RelativeToolTip": "AdminForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T14:28:04.415Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

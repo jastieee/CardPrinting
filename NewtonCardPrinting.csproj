@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <PlatformTarget>x86</PlatformTarget>
+	  <!-- ← ADD THIS -->
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <COMReference Include="ZMOTIFPRINTERLib">
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>1</VersionMajor>
+      <Guid>1d2498aa-d4eb-4f0c-975e-c7b157b0c2da</Guid>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EPPlus" Version="8.5.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<!-- The REAL .NET interop wrapper for ZMotifPrinter (COM) -->
+		<Reference Include="Interop.ZMOTIFPRINTERLib">
+			<HintPath>lib\Interop.ZMOTIFPRINTERLib.dll</HintPath>
+			<EmbedInteropTypes>false</EmbedInteropTypes>
+		</Reference>
+
+		<!-- ZMotifGraphics is a plain .NET assembly -->
+		<Reference Include="ZMotifGraphics">
+			<HintPath>lib\ZMotifGraphics.dll</HintPath>
+		</Reference>
+
+		<!-- Native DLLs — copy to output, do NOT reference directly -->
+		<None Include="lib\ZMotifPrinter.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Include="lib\MCSCM.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+</Project>
