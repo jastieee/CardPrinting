@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NewtonCardPrinting")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a4c97b37419a3ed2c63a7f07a9ea2ba7a5bd552")]
 [assembly: System.Reflection.AssemblyProductAttribute("NewtonCardPrinting")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NewtonCardPrinting")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

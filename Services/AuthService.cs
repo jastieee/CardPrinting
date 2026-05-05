@@ -1,50 +1,78 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
 
 namespace NewtonCardPrinting.Services
 {
-    /// <summary>
-    /// Manages the admin activation key. The key is stored as a SHA256 hash
-    /// in a local config file so the plaintext key is never saved on disk.
-    /// On first run, your team sets the key. After that, Ctrl+K prompts for it.
-    /// </summary>
     public static class AuthService
     {
-        private static readonly string KeyFilePath =
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "auth.dat");
+        private static readonly string _path = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "NewtonCardPrinting", "auth.json");
 
-        // Returns true if an activation key has already been set up
+        private class AuthData
+        {
+            public List<string> ActivationKeys { get; set; } = new();
+        }
+
+        // ── Pre-built NSSI keys ───────────────────────────────────────────
+        private static readonly List<string> _defaultKeys = new()
+        {
+            "NSSI-2024-NEWTON",
+            "NSSI-CARD-PRINT01",
+            "NSSI-SCANNING-SYS",
+            "NEWTON-NSSI-ADMIN",
+            "NSSI-CARDPRINT-PRO",
+            "NEWTON-SCAN-MASTER",
+            "NSSI-2024-PRINTKEY",
+            "NEWTON-SYSTEM-NSSI",
+            "NSSI-ADMIN-ACCESS1",
+            "NEWTON-PRINT-NSSI0",
+        };
+
         public static bool IsKeyConfigured()
         {
-            return File.Exists(KeyFilePath);
+            if (!File.Exists(_path)) return false;
+            var data = Load();
+            return data?.ActivationKeys?.Count > 0;
         }
 
-        // Called once by your team to set the activation key
-        public static void SetActivationKey(string plainKey)
+        /// <summary>
+        /// Call this once on first run to seed the default NSSI keys.
+        /// </summary>
+        public static void SeedDefaultKeys()
         {
-            if (string.IsNullOrWhiteSpace(plainKey))
-                throw new ArgumentException("Activation key cannot be empty.");
-
-            string hash = Hash(plainKey);
-            File.WriteAllText(KeyFilePath, hash);
+            if (IsKeyConfigured()) return; // already seeded
+            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            var data = new AuthData { ActivationKeys = _defaultKeys };
+            File.WriteAllText(_path, JsonConvert.SerializeObject(data, Formatting.Indented));
         }
 
-        // Returns true if the entered key matches the stored hash
-        public static bool ValidateKey(string plainKey)
+        public static void SetActivationKey(string key)
         {
-            if (!IsKeyConfigured()) return false;
-            string stored = File.ReadAllText(KeyFilePath).Trim();
-            return stored == Hash(plainKey);
+            var data = Load() ?? new AuthData();
+            if (!data.ActivationKeys.Contains(key))
+                data.ActivationKeys.Add(key);
+            Save(data);
         }
 
-        private static string Hash(string input)
+        public static bool ValidateKey(string enteredKey)
         {
-            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(input));
-            return Convert.ToHexString(bytes).ToLower();
+            var data = Load();
+            return data?.ActivationKeys?.Contains(enteredKey) ?? false;
+        }
+
+        private static AuthData? Load()
+        {
+            try { return JsonConvert.DeserializeObject<AuthData>(File.ReadAllText(_path)); }
+            catch { return null; }
+        }
+
+        private static void Save(AuthData data)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            File.WriteAllText(_path, JsonConvert.SerializeObject(data, Formatting.Indented));
         }
     }
 }

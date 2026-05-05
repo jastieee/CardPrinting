@@ -29,23 +29,18 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<!-- The REAL .NET interop wrapper for ZMotifPrinter (COM) -->
-		<Reference Include="Interop.ZMOTIFPRINTERLib">
-			<HintPath>lib\Interop.ZMOTIFPRINTERLib.dll</HintPath>
-			<EmbedInteropTypes>false</EmbedInteropTypes>
-		</Reference>
-
-		<!-- ZMotifGraphics is a plain .NET assembly -->
 		<Reference Include="ZMotifGraphics">
 			<HintPath>lib\ZMotifGraphics.dll</HintPath>
 		</Reference>
-
-		<!-- Native DLLs — copy to output, do NOT reference directly -->
 		<None Include="lib\ZMotifPrinter.dll">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
 		<None Include="lib\MCSCM.dll">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="NewFolder\" />
 	</ItemGroup>
 </Project>

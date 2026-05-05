@@ -1,0 +1,37 @@
+{
+  "LayoutName": "ID",
+  "BackgroundImagePath": "D:\\C#\\NewtonCardPrinting\\bin\\Debug\\net8.0-windows\\layouts\\assets\\ID_Front.jpg",
+  "BackgroundImagePathBack": "D:\\C#\\NewtonCardPrinting\\bin\\Debug\\net8.0-windows\\layouts\\assets\\Default_Layout_Back.jpg",
+  "CardWidthPx": 1013,
+  "CardHeightPx": 638,
+  "Orientation": 1,
+  "TextFields": [
+    {
+      "FieldLabel": "name",
+      "FieldType": "text",
+      "ExcelColumnHeader": "Name",
+      "TemplateText": "{Name}",
+      "X": 320,
+      "Y": 300,
+      "Width": 262,
+      "Height": 243,
+      "FontName": "Arial",
+      "FontSize": 24.0,
+      "Bold": true,
+      "Italic": false,
+      "FontColor": "#000000",
+      "Align": "center",
+      "Side": 0,
+      "Locked": false,
+      "FillColor": "#00FFFFFF",
+      "StrokeColor": "#000000",
+      "BorderWidth": 0,
+      "MaxWidth": 262
+    }
+  ],
+  "Printer": {
+    "PrinterName": "ZDesigner ZQ320 (ZPL) (Copy 1)",
+    "Sides": 0,
+    "CopiesPerRecord": 1
+  }
+}

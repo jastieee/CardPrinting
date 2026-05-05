@@ -1,577 +1,535 @@
-﻿using NewtonCardPrinting;
-using NewtonCardPrinting.Helpers;
+﻿using NewtonCardPrinting.Helpers;
 using NewtonCardPrinting.Models;
 using NewtonCardPrinting.Services;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace NewtonCardPrinting
 {
-    /// <summary>
-    /// Client-facing form. Clients can:
-    ///   1. Select a layout
-    ///   2. Load their Excel file
-    ///   3. Preview cards
-    ///   4. Print
-    ///
-    /// Ctrl+K opens the admin unlock dialog.
-    /// All UI is built in code — no .designer.cs file.
-    /// </summary>
     public class MainForm : Form
     {
-        // ── Controls ──────────────────────────────────────────────────────────
         private ComboBox cmbLayout = null!;
-        private Button btnLoadExcel = null!;
-        private Label lblExcelStatus = null!;
-        private Button btnPrevCard = null!;
-        private Button btnNextCard = null!;
-        private Label lblCardCounter = null!;
-        private PictureBox picPreviewFront = null!;
-        private PictureBox picPreviewBack = null!;
-        private Label lblFrontTag = null!;
-        private Label lblBackTag = null!;
-        private Button btnPrint = null!;
-        private ProgressBar progressBar = null!;
-        private Label lblStatus = null!;
-        private Panel panelHeader = null!;
-        private Panel panelSidebar = null!;
-        private Panel panelPreview = null!;
+        private ComboBox cmbPrinter = null!;
 
-        // ── State ─────────────────────────────────────────────────────────────
-        private LayoutConfig? _activeLayout;
-        private List<Dictionary<string, string>> _excelData = new();
-        private int _previewIndex = 0;
+        private Button btnLoadExcel = null!, btnPrev = null!, btnNext = null!, btnPrint = null!;
+        private RadioButton rdoLandscape = null!, rdoPortrait = null!;
+        private RadioButton rdoSingle = null!, rdoDual = null!;
 
-        // ─────────────────────────────────────────────────────────────────────
+        private PictureBox picFront = null!, picBack = null!;
+        private Label lblFile = null!, lblRecord = null!, lblStatus = null!;
+
+        private LayoutConfig? _layout;
+        private List<Dictionary<string, string>> _rows = new();
+        private int _index = 0;
+
+        private Panel previewContainer = null!;
+        private TableLayoutPanel previewBody = null!;
+
         public MainForm()
         {
             InitializeComponent();
-            RefreshLayoutList();
-            RegisterAdminHotkey();
+            LoadPrinters();
+            LoadLayouts();
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // UI CONSTRUCTION
-        // ─────────────────────────────────────────────────────────────────────
         private void InitializeComponent()
         {
-            this.Text = "Card Printer";
-            this.Size = new Size(1100, 680);
-            this.MinimumSize = new Size(900, 600);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = Color.FromArgb(245, 245, 245);
-            this.Font = new Font("Segoe UI", 9.5f);
+            Text = "Newton Card Printer";
+            WindowState = FormWindowState.Maximized;
+            BackColor = Color.FromArgb(246, 245, 241);
+            Font = new Font("Segoe UI", 9f);
+            KeyPreview = true;
 
-            BuildHeader();
-            BuildSidebar();
-            BuildPreviewPanel();
-            BuildStatusBar();
-        }
-
-        private void BuildHeader()
-        {
-            panelHeader = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 56,
-                BackColor = Color.FromArgb(26, 35, 126),
-                Padding = new Padding(16, 0, 16, 0)
-            };
-
-            var lblTitle = new Label
-            {
-                Text = "🖨  Zebra Card Printer",
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 14f, FontStyle.Bold),
-                AutoSize = true,
-                Top = 14,
-                Left = 16
-            };
-
-            panelHeader.Controls.Add(lblTitle);
-            this.Controls.Add(panelHeader);
-        }
-
-        private void BuildSidebar()
-        {
-            panelSidebar = new Panel
+            var sidebar = new Panel
             {
                 Dock = DockStyle.Left,
-                Width = 270,
+                Width = 276,
                 BackColor = Color.White,
-                Padding = new Padding(16)
-            };
-            panelSidebar.Top = panelHeader.Height;
-
-            int y = 20;
-
-            // ── Layout selection ──
-            AddSidebarLabel(panelSidebar, "Layout", ref y);
-
-            cmbLayout = new ComboBox
-            {
-                Left = 16,
-                Top = y,
-                Width = 230,
-                DropDownStyle = ComboBoxStyle.DropDownList,
-                Font = this.Font
-            };
-            cmbLayout.SelectedIndexChanged += CmbLayout_SelectedIndexChanged;
-            panelSidebar.Controls.Add(cmbLayout);
-            y += 36;
-
-            // ── Excel load ──
-            AddSidebarSeparator(panelSidebar, ref y);
-            AddSidebarLabel(panelSidebar, "Excel Data File", ref y);
-
-            btnLoadExcel = MakeSidebarButton("📂  Load Excel File", y);
-            btnLoadExcel.Click += BtnLoadExcel_Click;
-            panelSidebar.Controls.Add(btnLoadExcel);
-            y += 40;
-
-            lblExcelStatus = new Label
-            {
-                Left = 16,
-                Top = y,
-                Width = 230,
-                Text = "No file loaded",
-                ForeColor = Color.Gray,
-                Font = new Font("Segoe UI", 8.5f),
-                AutoSize = false,
-                Height = 36
-            };
-            panelSidebar.Controls.Add(lblExcelStatus);
-            y += 44;
-
-            // ── Navigation ──
-            AddSidebarSeparator(panelSidebar, ref y);
-            AddSidebarLabel(panelSidebar, "Preview Record", ref y);
-
-            var navPanel = new Panel { Left = 16, Top = y, Width = 230, Height = 32 };
-
-            btnPrevCard = new Button
-            {
-                Text = "◀",
-                Width = 40,
-                Height = 30,
-                Left = 0,
-                Top = 0,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(26, 35, 126),
-                ForeColor = Color.White,
-                Cursor = Cursors.Hand
-            };
-            btnPrevCard.FlatAppearance.BorderSize = 0;
-            btnPrevCard.Click += (s, e) => NavigatePreview(-1);
-
-            lblCardCounter = new Label
-            {
-                Text = "0 / 0",
-                Left = 48,
-                Top = 6,
-                Width = 100,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Segoe UI", 9f)
+                Padding = new Padding(24, 18, 14, 14)
             };
 
-            btnNextCard = new Button
-            {
-                Text = "▶",
-                Width = 40,
-                Height = 30,
-                Left = 186,
-                Top = 0,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(26, 35, 126),
-                ForeColor = Color.White,
-                Cursor = Cursors.Hand
-            };
-            btnNextCard.FlatAppearance.BorderSize = 0;
-            btnNextCard.Click += (s, e) => NavigatePreview(1);
-
-            navPanel.Controls.AddRange(new Control[] { btnPrevCard, lblCardCounter, btnNextCard });
-            panelSidebar.Controls.Add(navPanel);
-            y += 44;
-
-            // ── Print button ──
-            AddSidebarSeparator(panelSidebar, ref y);
-
-            btnPrint = new Button
-            {
-                Left = 16,
-                Top = y,
-                Width = 230,
-                Height = 44,
-                Text = "🖨  Print All Cards",
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(46, 125, 50),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 11f, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            btnPrint.FlatAppearance.BorderSize = 0;
-            btnPrint.Click += BtnPrint_Click;
-            panelSidebar.Controls.Add(btnPrint);
-            y += 54;
-
-            progressBar = new ProgressBar
-            {
-                Left = 16,
-                Top = y,
-                Width = 230,
-                Height = 14,
-                Style = ProgressBarStyle.Continuous,
-                Visible = false
-            };
-            panelSidebar.Controls.Add(progressBar);
-
-            this.Controls.Add(panelSidebar);
-        }
-
-        private void BuildPreviewPanel()
-        {
-            panelPreview = new Panel
+            previewContainer = new Panel
             {
                 Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(245, 245, 245),
-                Padding = new Padding(20)
+                BackColor = Color.FromArgb(246, 245, 241)
             };
 
-            // Front label
-            lblFrontTag = new Label
+            previewBody = new TableLayoutPanel
             {
-                Text = "FRONT",
-                Font = new Font("Segoe UI", 9f, FontStyle.Bold),
+                Dock = DockStyle.None,
+                Anchor = AnchorStyles.None,
+                ColumnCount = 2,
+                RowCount = 1,
+                Padding = Padding.Empty,
+                Margin = Padding.Empty
+            };
+
+            previewBody.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+            int y = 8;
+
+            sidebar.Controls.Add(LabelSmall("LAYOUT", y)); y += 24;
+            cmbLayout = new ComboBox { Left = 24, Top = y, Width = 236, DropDownStyle = ComboBoxStyle.DropDownList };
+            cmbLayout.SelectedIndexChanged += (s, e) => LoadSelectedLayout();
+            sidebar.Controls.Add(cmbLayout); y += 58;
+
+            sidebar.Controls.Add(Line(y)); y += 28;
+
+            sidebar.Controls.Add(LabelSmall("EXCEL DATA FILE", y)); y += 26;
+            btnLoadExcel = MainButton("Load Excel File", y, Color.FromArgb(59, 79, 212));
+            btnLoadExcel.Click += (s, e) => LoadExcel();
+            sidebar.Controls.Add(btnLoadExcel); y += 42;
+
+            lblFile = new Label
+            {
+                Left = 24,
+                Top = y,
+                Width = 236,
+                Height = 32,
+                Text = "No file loaded",
                 ForeColor = Color.Gray,
-                AutoSize = true,
-                Left = 30,
-                Top = 20
+                BackColor = Color.FromArgb(242, 242, 239),
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(12, 0, 0, 0)
+            };
+            sidebar.Controls.Add(lblFile); y += 54;
+
+            sidebar.Controls.Add(Line(y)); y += 28;
+
+            sidebar.Controls.Add(LabelSmall("ORIENTATION", y)); y += 26;
+            var pnlOrientation = new Panel { Left = 24, Top = y, Width = 236, Height = 38 };
+
+            rdoLandscape = new RadioButton
+            {
+                Left = 0,
+                Top = 0,
+                Width = 112,
+                Height = 34,
+                Text = "Landscape",
+                Appearance = Appearance.Button,
+                TextAlign = ContentAlignment.MiddleCenter
             };
 
-            // Front preview box  (CR80 aspect = ~1.588:1)
-            picPreviewFront = new PictureBox
+            rdoPortrait = new RadioButton
             {
-                Left = 30,
-                Top = 42,
-                Width = 477,
-                Height = 300,
-                BorderStyle = BorderStyle.FixedSingle,
-                BackColor = Color.White,
-                SizeMode = PictureBoxSizeMode.Zoom
+                Left = 124,
+                Top = 0,
+                Width = 112,
+                Height = 34,
+                Text = "Portrait",
+                Appearance = Appearance.Button,
+                TextAlign = ContentAlignment.MiddleCenter
             };
 
-            // Back label
-            lblBackTag = new Label
+            rdoLandscape.CheckedChanged += (s, e) => { if (rdoLandscape.Checked) ChangeOrientation(); };
+            rdoPortrait.CheckedChanged += (s, e) => { if (rdoPortrait.Checked) ChangeOrientation(); };
+
+            pnlOrientation.Controls.AddRange(new Control[] { rdoLandscape, rdoPortrait });
+            sidebar.Controls.Add(pnlOrientation); y += 56;
+
+            sidebar.Controls.Add(Line(y)); y += 28;
+
+            sidebar.Controls.Add(LabelSmall("PRINTER", y)); y += 24;
+            cmbPrinter = new ComboBox
             {
-                Text = "BACK",
-                Font = new Font("Segoe UI", 9f, FontStyle.Bold),
-                ForeColor = Color.Gray,
-                AutoSize = true,
-                Left = 30,
-                Top = 360
+                Left = 24,
+                Top = y,
+                Width = 236,
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            sidebar.Controls.Add(cmbPrinter); y += 50;
+
+            sidebar.Controls.Add(LabelSmall("PRINT MODE", y)); y += 24;
+            var pnlPrintMode = new Panel { Left = 24, Top = y, Width = 236, Height = 34 };
+
+            rdoSingle = new RadioButton
+            {
+                Text = "Single Sided",
+                Left = 0,
+                Top = 4,
+                Width = 112
             };
 
-            // Back preview box
-            picPreviewBack = new PictureBox
+            rdoDual = new RadioButton
             {
-                Left = 30,
-                Top = 382,
-                Width = 477,
-                Height = 300,
-                BorderStyle = BorderStyle.FixedSingle,
-                BackColor = Color.FromArgb(235, 235, 235),
-                SizeMode = PictureBoxSizeMode.Zoom
+                Text = "Dual Sided",
+                Left = 124,
+                Top = 4,
+                Width = 112
             };
 
-            panelPreview.Controls.AddRange(new Control[]
-            {
-                lblFrontTag, picPreviewFront,
-                lblBackTag, picPreviewBack
-            });
+            pnlPrintMode.Controls.AddRange(new Control[] { rdoSingle, rdoDual });
+            sidebar.Controls.Add(pnlPrintMode); y += 50;
 
-            this.Controls.Add(panelPreview);
-        }
+            sidebar.Controls.Add(Line(y)); y += 28;
 
-        private void BuildStatusBar()
-        {
+            sidebar.Controls.Add(LabelSmall("PREVIEW RECORD", y)); y += 26;
+            btnPrev = new Button { Text = "◀", Left = 24, Top = y, Width = 38, Height = 34 };
+            lblRecord = new Label { Left = 68, Top = y, Width = 150, Height = 34, BorderStyle = BorderStyle.FixedSingle, TextAlign = ContentAlignment.MiddleCenter, Text = "0 / 0" };
+            btnNext = new Button { Text = "▶", Left = 222, Top = y, Width = 38, Height = 34 };
+
+            btnPrev.Click += (s, e) => MoveRecord(-1);
+            btnNext.Click += (s, e) => MoveRecord(1);
+
+            sidebar.Controls.AddRange(new Control[] { btnPrev, lblRecord, btnNext }); y += 56;
+
+            sidebar.Controls.Add(Line(y)); y += 40;
+
+            btnPrint = MainButton("Print All Cards", y, Color.FromArgb(38, 110, 68));
+            btnPrint.Click += (s, e) => PrintCards();
+            sidebar.Controls.Add(btnPrint);
+
+            picFront = PreviewBox();
+            picBack = PreviewBox();
+
+            previewBody.Controls.Add(picFront, 0, 0);
+            previewBody.Controls.Add(picBack, 1, 0);
+
+            previewContainer.Controls.Add(previewBody);
+            previewContainer.Resize += (s, e) => CenterPreviewBody();
+
             lblStatus = new Label
             {
                 Dock = DockStyle.Bottom,
                 Height = 26,
-                BackColor = Color.FromArgb(230, 230, 230),
-                ForeColor = Color.FromArgb(80, 80, 80),
-                Text = "  Ready — load a layout and Excel file to begin.",
-                Font = new Font("Segoe UI", 8.5f),
-                TextAlign = ContentAlignment.MiddleLeft,
-                Padding = new Padding(8, 0, 0, 0)
+                BackColor = Color.White,
+                ForeColor = Color.DimGray,
+                Padding = new Padding(28, 0, 0, 0),
+                TextAlign = ContentAlignment.MiddleLeft
             };
-            this.Controls.Add(lblStatus);
-        }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // SIDEBAR HELPERS
-        // ─────────────────────────────────────────────────────────────────────
-        private void AddSidebarLabel(Panel parent, string text, ref int y)
-        {
-            var lbl = new Label
-            {
-                Left = 16,
-                Top = y,
-                AutoSize = true,
-                Text = text.ToUpperInvariant(),
-                Font = new Font("Segoe UI", 7.5f, FontStyle.Bold),
-                ForeColor = Color.Gray
-            };
-            parent.Controls.Add(lbl);
-            y += 20;
-        }
+            Controls.Add(previewContainer);
+            Controls.Add(sidebar);
+            Controls.Add(lblStatus);
 
-        private void AddSidebarSeparator(Panel parent, ref int y)
-        {
-            var sep = new Panel
-            {
-                Left = 16,
-                Top = y,
-                Width = 230,
-                Height = 1,
-                BackColor = Color.FromArgb(220, 220, 220)
-            };
-            parent.Controls.Add(sep);
-            y += 16;
-        }
-
-        private Button MakeSidebarButton(string text, int top)
-        {
-            var btn = new Button
-            {
-                Left = 16,
-                Top = top,
-                Width = 230,
-                Height = 34,
-                Text = text,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(26, 35, 126),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 9.5f),
-                Cursor = Cursors.Hand
-            };
-            btn.FlatAppearance.BorderSize = 0;
-            return btn;
-        }
-
-        // ─────────────────────────────────────────────────────────────────────
-        // ADMIN HOTKEY (Ctrl+K)
-        // ─────────────────────────────────────────────────────────────────────
-        private void RegisterAdminHotkey()
-        {
-            this.KeyPreview = true;
-            this.KeyDown += (s, e) =>
+            KeyDown += (s, e) =>
             {
                 if (e.Control && e.KeyCode == Keys.K)
-                {
-                    e.SuppressKeyPress = true;
-                    OpenAdminAuth();
-                }
+                    OpenAdmin();
             };
         }
 
-        private void OpenAdminAuth()
+        private void LoadPrinters()
         {
-            // First launch: no key set yet — prompt team to create one
-            if (!AuthService.IsKeyConfigured())
-            {
-                using var setup = new SetActivationKeyDialog();
-                if (setup.ShowDialog(this) == DialogResult.OK)
-                    SetStatus("Activation key created. Admin mode unlocked.");
-                return;
-            }
+            cmbPrinter.Items.Clear();
 
-            using var prompt = new ActivationKeyDialog();
-            if (prompt.ShowDialog(this) == DialogResult.OK)
-            {
-                if (AuthService.ValidateKey(prompt.EnteredKey))
-                {
-                    SetStatus("Admin mode unlocked.");
-                    using var admin = new AdminForm();
-                    admin.ShowDialog(this);
-                    // Refresh layouts after admin closes
-                    RefreshLayoutList();
-                }
-                else
-                {
-                    MessageBox.Show("Incorrect activation key.", "Access Denied",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-            }
+            foreach (string printer in PrintService.GetAllInstalledPrinters())
+                cmbPrinter.Items.Add(printer);
+
+            if (cmbPrinter.Items.Count > 0)
+                cmbPrinter.SelectedIndex = 0;
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // LAYOUT LIST
-        // ─────────────────────────────────────────────────────────────────────
-        private void RefreshLayoutList()
+        private void LoadLayouts()
         {
             cmbLayout.Items.Clear();
-            var names = ConfigService.GetAllLayoutNames();
-            foreach (var name in names)
+
+            foreach (string name in ConfigService.GetAllLayoutNames())
                 cmbLayout.Items.Add(name);
 
             if (cmbLayout.Items.Count > 0)
                 cmbLayout.SelectedIndex = 0;
-            else
-                SetStatus("No layouts found. Use Ctrl+K to open admin and create one.");
         }
 
-        private void CmbLayout_SelectedIndexChanged(object? sender, EventArgs e)
+        private void LoadSelectedLayout()
         {
-            if (cmbLayout.SelectedItem is string name)
+            if (cmbLayout.SelectedItem == null) return;
+
+            string name = cmbLayout.SelectedItem.ToString() ?? "";
+            _layout = ConfigService.LoadLayout(name);
+
+            if (_layout == null)
             {
-                _activeLayout = ConfigService.LoadLayout(name);
-                UpdatePreview();
-                SetStatus($"Layout loaded: {name}");
+                lblStatus.Text = "Layout not found.";
+                return;
             }
+
+            rdoLandscape.Checked = _layout.Orientation == CardOrientation.Landscape;
+            rdoPortrait.Checked = _layout.Orientation == CardOrientation.Portrait;
+
+            if (!string.IsNullOrWhiteSpace(_layout.Printer.PrinterName))
+            {
+                if (cmbPrinter.Items.Contains(_layout.Printer.PrinterName))
+                    cmbPrinter.SelectedItem = _layout.Printer.PrinterName;
+                else
+                    cmbPrinter.Text = _layout.Printer.PrinterName;
+            }
+
+            rdoDual.Checked = _layout.Printer.Sides == PrintSides.DualSided;
+            rdoSingle.Checked = !rdoDual.Checked;
+
+            RenderPreview();
+            lblStatus.Text = $"Loaded template: {_layout.LayoutName}";
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // EXCEL LOAD
-        // ─────────────────────────────────────────────────────────────────────
-        private void BtnLoadExcel_Click(object? sender, EventArgs e)
+        private void ChangeOrientation()
         {
-            using var dlg = new OpenFileDialog
+            if (_layout == null) return;
+
+            _layout.Orientation = rdoPortrait.Checked
+                ? CardOrientation.Portrait
+                : CardOrientation.Landscape;
+
+            RenderPreview();
+        }
+
+        private void LoadExcel()
+        {
+            using var ofd = new OpenFileDialog
             {
-                Title = "Select Excel File",
-                Filter = "Excel Files|*.xlsx;*.xls",
-                Multiselect = false
+                Filter = "Excel/CSV Files|*.xlsx;*.xls;*.csv",
+                Title = "Select Excel file"
             };
 
-            if (dlg.ShowDialog(this) != DialogResult.OK) return;
+            if (ofd.ShowDialog(this) != DialogResult.OK) return;
 
-            try
-            {
-                _excelData = ExcelService.LoadExcelData(dlg.FileName);
-                _previewIndex = 0;
+            _rows = ExcelService.LoadExcelData(ofd.FileName);
+            _index = 0;
 
-                lblExcelStatus.Text = $"✔  {Path.GetFileName(dlg.FileName)}\n{_excelData.Count} record(s) loaded";
-                lblExcelStatus.ForeColor = Color.FromArgb(46, 125, 50);
-                UpdatePreview();
-                SetStatus($"Loaded {_excelData.Count} records from {Path.GetFileName(dlg.FileName)}");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Failed to load Excel:\n{ex.Message}", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            lblFile.Text = Path.GetFileName(ofd.FileName);
+            RenderPreview();
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // PREVIEW
-        // ─────────────────────────────────────────────────────────────────────
-        private void NavigatePreview(int delta)
+        private void MoveRecord(int step)
         {
-            if (_excelData.Count == 0) return;
-            _previewIndex = Math.Clamp(_previewIndex + delta, 0, _excelData.Count - 1);
-            UpdatePreview();
+            if (_rows.Count == 0) return;
+
+            _index += step;
+
+            if (_index < 0) _index = 0;
+            if (_index >= _rows.Count) _index = _rows.Count - 1;
+
+            RenderPreview();
         }
 
-        private void UpdatePreview()
+        private void RenderPreview()
         {
-            if (_activeLayout == null || _excelData.Count == 0)
+            if (_layout == null)
             {
-                picPreviewFront.Image = null;
-                picPreviewBack.Image = null;
-                lblCardCounter.Text = "0 / 0";
+                SetNoPreview(picFront);
+                SetNoPreview(picBack);
                 return;
             }
 
-            lblCardCounter.Text = $"{_previewIndex + 1} / {_excelData.Count}";
+            if (_rows.Count > 0)
+                _index = Math.Max(0, Math.Min(_index, _rows.Count - 1));
 
-            var row = _excelData[_previewIndex];
+            var row = _rows.Count > 0
+                ? _rows[_index]
+                : new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-            // Dispose old bitmaps
-            picPreviewFront.Image?.Dispose();
-            picPreviewBack.Image?.Dispose();
+            Size size = CardPreviewRenderer.GetCanvasSize(_layout);
 
-            picPreviewFront.Image = CardPreviewRenderer.RenderCard(
-                _activeLayout, row, CardSide.Front,
-                picPreviewFront.Width, picPreviewFront.Height);
+            bool hasBack = HasBackDesign(_layout);
 
-            bool isDual = _activeLayout.Printer.Sides == PrintSides.DualSided;
-            lblBackTag.Visible = isDual;
-            picPreviewBack.Visible = isDual;
+            previewBody.ColumnStyles.Clear();
 
-            if (isDual)
+            if (hasBack)
             {
-                picPreviewBack.Image = CardPreviewRenderer.RenderCard(
-                    _activeLayout, row, CardSide.Back,
-                    picPreviewBack.Width, picPreviewBack.Height);
+                previewBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+                previewBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             }
+            else
+            {
+                previewBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+                previewBody.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 0));
+            }
+
+            previewBody.Size = GetCr80PreviewSize(hasBack);
+            CenterPreviewBody();
+
+            picFront.Image?.Dispose();
+            picFront.Image = CardPreviewRenderer.RenderCard(
+                _layout,
+                row,
+                CardSide.Front,
+                size.Width,
+                size.Height
+            );
+
+            picBack.Visible = hasBack;
+
+            if (hasBack)
+            {
+                picBack.Image?.Dispose();
+                picBack.Image = CardPreviewRenderer.RenderCard(
+                    _layout,
+                    row,
+                    CardSide.Back,
+                    size.Width,
+                    size.Height
+                );
+            }
+            else
+            {
+                picBack.Image?.Dispose();
+                picBack.Image = null;
+            }
+
+            lblRecord.Text = _rows.Count == 0 ? "0 / 0" : $"{_index + 1} / {_rows.Count}";
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // PRINT
-        // ─────────────────────────────────────────────────────────────────────
-        private void BtnPrint_Click(object? sender, EventArgs e)
+        private Size GetCr80PreviewSize(bool hasBack)
         {
-            if (_activeLayout == null)
-            {
-                MessageBox.Show("Please select a layout first.", "No Layout",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            int cardW = 380;
+            int cardH = 240;
+
+            if (_layout != null && _layout.Orientation == CardOrientation.Portrait)
+                (cardW, cardH) = (cardH, cardW);
+
+            int gap = hasBack ? 40 : 0;
+
+            return hasBack
+                ? new Size((cardW * 2) + gap, cardH)
+                : new Size(cardW, cardH);
+        }
+
+        private void CenterPreviewBody()
+        {
+            if (previewContainer == null || previewBody == null)
                 return;
-            }
-            if (_excelData.Count == 0)
+
+            previewBody.Left = Math.Max(0, (previewContainer.ClientSize.Width - previewBody.Width) / 2);
+            previewBody.Top = Math.Max(0, (previewContainer.ClientSize.Height - previewBody.Height) / 2);
+        }
+
+        private void PrintCards()
+        {
+            if (_layout == null)
             {
-                MessageBox.Show("Please load an Excel file first.", "No Data",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a layout first.");
                 return;
             }
 
-            var confirm = MessageBox.Show(
-                $"Print {_excelData.Count} card(s) to:\n{_activeLayout.Printer.PrinterName}?",
-                "Confirm Print", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (confirm != DialogResult.Yes) return;
+            if (_rows.Count == 0)
+            {
+                MessageBox.Show("Please load Excel data first.");
+                return;
+            }
 
-            btnPrint.Enabled = false;
-            progressBar.Visible = true;
-            progressBar.Maximum = _excelData.Count;
-            progressBar.Value = 0;
+            _layout.Printer.PrinterName = cmbPrinter.Text;
+            _layout.Printer.Sides = rdoDual.Checked
+                ? PrintSides.DualSided
+                : PrintSides.SingleSided;
 
             PrintService.PrintCards(
-                _activeLayout,
-                _excelData,
-                progressCallback: (current, total) =>
-                {
-                    this.Invoke(() =>
-                    {
-                        progressBar.Value = current;
-                        SetStatus($"Printing {current} of {total}...");
-                    });
-                },
-                errorCallback: (msg) =>
-                {
-                    this.Invoke(() =>
-                    {
-                        MessageBox.Show(msg, "Print Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    });
-                });
-
-            btnPrint.Enabled = true;
-            progressBar.Visible = false;
-            SetStatus($"Done. {_excelData.Count} card(s) sent to printer.");
+                _layout,
+                _rows,
+                (done, total) => Invoke(() => lblStatus.Text = $"Printing {done} / {total}"),
+                err => Invoke(() => MessageBox.Show(err, "Print Error"))
+            );
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        private void SetStatus(string message)
+        private void OpenAdmin()
         {
-            lblStatus.Text = "  " + message;
+            using var admin = new AdminForm();
+            admin.ShowDialog(this);
+
+            string? selected = cmbLayout.SelectedItem?.ToString();
+
+            LoadPrinters();
+            LoadLayouts();
+
+            if (!string.IsNullOrWhiteSpace(selected) && cmbLayout.Items.Contains(selected))
+                cmbLayout.SelectedItem = selected;
+
+            LoadSelectedLayout();
         }
 
-        protected override void OnFormClosed(FormClosedEventArgs e)
+        private static PictureBox PreviewBox()
         {
-            picPreviewFront.Image?.Dispose();
-            picPreviewBack.Image?.Dispose();
-            base.OnFormClosed(e);
+            return new PictureBox
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Margin = Padding.Empty
+            };
+        }
+
+        private static void SetNoPreview(PictureBox box)
+        {
+            Bitmap bmp = new Bitmap(500, 320);
+
+            using Graphics g = Graphics.FromImage(bmp);
+            g.Clear(Color.White);
+
+            using var brush = new SolidBrush(Color.Gray);
+            using var font = new Font("Segoe UI", 10);
+
+            g.DrawString(
+                "No preview",
+                font,
+                brush,
+                new RectangleF(0, 0, bmp.Width, bmp.Height),
+                new StringFormat
+                {
+                    Alignment = StringAlignment.Center,
+                    LineAlignment = StringAlignment.Center
+                }
+            );
+
+            box.Image?.Dispose();
+            box.Image = bmp;
+        }
+
+        private static Label LabelSmall(string text, int top)
+        {
+            return new Label
+            {
+                Text = text,
+                Left = 24,
+                Top = top,
+                Width = 236,
+                Height = 16,
+                ForeColor = Color.Gray,
+                Font = new Font("Consolas", 7.5f, FontStyle.Bold)
+            };
+        }
+
+        private static Control Line(int top)
+        {
+            return new Panel
+            {
+                Left = 24,
+                Top = top,
+                Width = 236,
+                Height = 1,
+                BackColor = Color.FromArgb(220, 220, 220)
+            };
+        }
+
+        private static Button MainButton(string text, int top, Color color)
+        {
+            return new Button
+            {
+                Text = text,
+                Left = 24,
+                Top = top,
+                Width = 236,
+                Height = 36,
+                BackColor = color,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9f, FontStyle.Bold)
+            };
+        }
+
+        private bool HasBackDesign(LayoutConfig layout)
+        {
+            bool hasBackImage =
+                !string.IsNullOrWhiteSpace(layout.BackgroundImagePathBack) &&
+                File.Exists(layout.BackgroundImagePathBack);
+
+            bool hasBackFields =
+                layout.TextFields.Any(f => f.Side == CardSide.Back);
+
+            return hasBackImage || hasBackFields;
         }
     }
 }

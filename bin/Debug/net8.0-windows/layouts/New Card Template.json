@@ -1,0 +1,14 @@
+{
+  "LayoutName": "New Card Template",
+  "BackgroundImagePath": "",
+  "BackgroundImagePathBack": "",
+  "CardWidthPx": 1013,
+  "CardHeightPx": 638,
+  "Orientation": 0,
+  "TextFields": [],
+  "Printer": {
+    "PrinterName": "",
+    "Sides": 0,
+    "CopiesPerRecord": 1
+  }
+}

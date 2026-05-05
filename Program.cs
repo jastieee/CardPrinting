@@ -1,3 +1,5 @@
+﻿using NewtonCardPrinting.Services;
+
 namespace NewtonCardPrinting
 {
     internal static class Program
@@ -6,6 +8,8 @@ namespace NewtonCardPrinting
         static void Main()
         {
             ApplicationConfiguration.Initialize();
+            AuthService.SeedDefaultKeys(); // ← seeds keys on first run only
+
             Application.Run(new MainForm());
         }
     }
